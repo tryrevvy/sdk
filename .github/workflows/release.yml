@@ -1,0 +1,94 @@
+name: release
+
+# Publishes @tryrevvy/sdk (tag sdk-v<version>) or @tryrevvy/mcp (tag mcp-v<version>) to npm with provenance, through npm
+# trusted publishing: no npm token exists anywhere, npm trusts this workflow file in this repository. The tag must name the
+# version in the package's package.json. The publish job waits for a maintainer's approval in the `npm-release` environment.
+on:
+  push:
+    tags:
+      - "sdk-v*"
+      - "mcp-v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+# Actions are pinned by commit SHA.
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      dir: ${{ steps.tag.outputs.dir }}
+      package: ${{ steps.tag.outputs.package }}
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: The tag names the package version
+        id: tag
+        run: node scripts/check-tag-version.ts "$GITHUB_REF_NAME" | tee -a "$GITHUB_OUTPUT"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - name: Package checks (bundle, publint, attw)
+        run: pnpm check:packages
+      - name: Publish dry run
+        working-directory: ${{ steps.tag.outputs.dir }}
+        run: npm publish --dry-run --access public
+
+  # Trusted publishing works from GitHub-hosted runners only.
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write # the OIDC token npm exchanges for a one-time publish credential
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Node 22.14 or newer and npm 11.5.1 or newer (trusted publishing)
+        run: |
+          node -e '
+            const [maj, min] = process.versions.node.split(".").map(Number);
+            if (maj < 22 || (maj === 22 && min < 14)) { console.error("node " + process.versions.node + " is below 22.14"); process.exit(1); }
+          '
+          npm_version="$(npm --version)"
+          if [ "$(printf '%s\n' 11.5.1 "$npm_version" | sort -V | head -n1)" != 11.5.1 ]; then
+            echo "::error::npm $npm_version is below 11.5.1, which trusted publishing needs"; exit 1
+          fi
+      - name: The tag names the package version
+        run: node scripts/check-tag-version.ts "$GITHUB_REF_NAME"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Publish with provenance
+        working-directory: ${{ needs.verify.outputs.dir }}
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          # a prerelease (1.2.0-rc.1) goes to the `next` dist-tag, never to `latest`
+          dist_tag=latest
+          case "$VERSION" in *-*) dist_tag=next ;; esac
+          npm publish --provenance --access public --tag "$dist_tag"
+      - name: Summary
+        env:
+          PACKAGE: ${{ needs.verify.outputs.package }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: echo "Published $PACKAGE@$VERSION with provenance" >>"$GITHUB_STEP_SUMMARY"
