@@ -1,0 +1,73 @@
+{
+  "name": "@tryrevvy/sdk",
+  "version": "0.1.0",
+  "description": "Launch Clanker v5 tokens through Revvy from code: prepare, check, sign with your own viem wallet, and wait until live.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tryrevvy/sdk.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/tryrevvy/sdk/tree/main/packages/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/tryrevvy/sdk/issues"
+  },
+  "keywords": [
+    "revvy",
+    "base",
+    "clanker",
+    "token-launch",
+    "viem",
+    "erc-8021"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gen:types": "tsx scripts/gen-contract-types.ts",
+    "build": "pnpm gen:types && tsup",
+    "check:package": "tsx scripts/check-bundle.ts && publint --strict && attw --pack .",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "viem": "^2.45.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@revvy/shared": "workspace:*",
+    "@types/node": "26.6.4",
+    "json-schema-to-typescript": "16.0.0",
+    "publint": "0.3.25",
+    "tsup": "9.0.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "viem": "2.57.4",
+    "vitest": "5.0.3",
+    "zod": "4.6.7"
+  }
+}

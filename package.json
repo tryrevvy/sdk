@@ -1,0 +1,13 @@
+{
+  "name": "tryrevvy-sdk",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "pnpm --filter @revvy/shared build && pnpm --filter @tryrevvy/sdk build && pnpm --filter @tryrevvy/mcp build",
+    "test": "pnpm --filter @tryrevvy/sdk test && pnpm --filter @tryrevvy/mcp test",
+    "check:packages": "pnpm --filter @tryrevvy/sdk check:package && pnpm --filter @tryrevvy/mcp check:package"
+  }
+}

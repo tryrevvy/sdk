@@ -1,0 +1,29 @@
+{
+  "name": "@revvy/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The part of Revvy shared code that @tryrevvy/sdk bundles. Built here, never published.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "ox": "0.14.54",
+    "viem": "2.57.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "typescript": "6.0.3"
+  }
+}

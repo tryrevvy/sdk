@@ -1,0 +1,252 @@
+{
+  "8453": {
+    "roles": "0xa4e8c6e0e40b3a6eeb3f075904c68581f4f415f8",
+    "timelock": "0x9e8056feb36cef387f63915863b2987e8bdd264e",
+    "fuel": "0x4660efb7d8623a4084663c34b21ff2f3afc38558",
+    "clanker": {
+      "implementation": "0x09d30551bc2195c8e87416d29682437bbaf9d39c",
+      "beacon": "0xb356b064a5b50e281ca490c8c563e8f1e8e1f72a",
+      "factory": "0x102c9840cb6342ccc43b206a42d462783f66b943",
+      "unwrapHelper": "0xcc30b71192da68d0967a904fa0b74092c7c04cb2"
+    },
+    "deployBlock": 54363416,
+    "roleHolders": {
+      "ADMIN": ["0x4d80c30d735ccdf1843609e93ff3844da9460cf9"],
+      "KEEPER": ["0xb28c374a75005ab1be5335e44aa5b0362296ded3"],
+      "PAUSER": ["0xe47a895f80f10cf5f98fc7c4d97e50c1e432a340"],
+      "HOLDER_PUSH": ["0xb363a5ed9f9ab80322cf3ea1a1ffa9acfaf8fe23"]
+    },
+    "timelockRoleHolders": {
+      "DEFAULT_ADMIN": [
+        "0x4d80c30d735ccdf1843609e93ff3844da9460cf9",
+        "0x9e8056feb36cef387f63915863b2987e8bdd264e"
+      ],
+      "PROPOSER": ["0x4d80c30d735ccdf1843609e93ff3844da9460cf9"],
+      "CANCELLER": ["0x4d80c30d735ccdf1843609e93ff3844da9460cf9"],
+      "EXECUTOR": ["0x4d80c30d735ccdf1843609e93ff3844da9460cf9"]
+    },
+    "clankerTax": {
+      "implementation": "0x477cd78ece6ad4a738106d890b4e2a2d13ef0b56",
+      "beacon": "0x122a6e737ff471ee7307e1c24c28813b5681b4d3",
+      "factory": "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+      "integrator": "0xc3d011b1f833b225a9a49e619fc7047189f51af0",
+      "deployBlock": 54364013
+    },
+    "prizePool": {
+      "implementation": "0xe492d264dd8f76477811a3ed25668ef6693803ea",
+      "factory": "0x374faad683350e2e179b91d611d890ab3871a46b",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "v4Factory": "0x102c9840cb6342ccc43b206a42d462783f66b943",
+      "v5Factory": "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+      "maxVrfFee": "2000000000000000",
+      "deployBlock": 54669009
+    },
+    "programPool": {
+      "implementation": "0x2121e5298138879b30e2e362e49766c4e0ec7878",
+      "factory": "0x4352970b14aee4ac1a3cb3a8319a8d97cc21c6f3",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "v4Factory": "0x102c9840cb6342ccc43b206a42d462783f66b943",
+      "v5Factory": "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+      "maxVrfFee": "2000000000000000",
+      "timers": {
+        "claimDelay": 43200,
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "cadences": [86400, 604800],
+      "deployBlock": 55109085
+    },
+    "programPoolV2": {
+      "implementation": "0xa4dbb956812e05b4e091c4c3a96d183e33ade559",
+      "factory": "0xfd5806579d438668d8cb3321a13debe23743f854",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "v4Factory": "0x102c9840cb6342ccc43b206a42d462783f66b943",
+      "v5Factory": "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+      "v5FactoryV2": "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+      "maxVrfFee": "2000000000000000",
+      "timers": {
+        "claimDelay": 14400,
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "cadences": [86400, 604800],
+      "deployBlock": 57388802
+    },
+    "programPoolV3": {
+      "implementation": "0x89c018bad876999920d2479da0d0a6bbd20ffbb0",
+      "factory": "0xa76282bee712b685ee91f3dc6deb864274dc5212",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "v5Factory": "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+      "v5FactoryV2": "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+      "maxVrfFee": "2000000000000000",
+      "timers": {
+        "claimDelay": 14400,
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "cadences": [86400, 604800],
+      "deployBlock": 57617144
+    },
+    "programPoolV4": {
+      "implementation": "0xc2e4ac5d78bbee0ccc120367392c847c1fb40a5c",
+      "factory": "0xff2e682365992ba0b0f4276f6ecf8730b5780895",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "v5Factory": "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+      "v5FactoryV2": "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+      "maxVrfFee": "2000000000000000",
+      "minClaimDelay": 120,
+      "maxClaimDelay": 604800,
+      "timers": {
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "deployBlock": 58211207
+    },
+    "clankerTaxV3": {
+      "implementation": "0x1cc8614c78f5b8ac580820d46c4163d580622bb4",
+      "beacon": "0xa52e69727c80cdf498e7da3885ad62958e2fde5e",
+      "factory": "0xc0d2deeb73f9502193124dbc64939402b8b02f72",
+      "integrator": "0x1e05b1432cbf2b771839e570b8984f1b392a05da",
+      "denyList": "0x347bab5c8b2220462f491461d14330566abfa7cd",
+      "deployBlock": 58667801
+    },
+    "clankerAdopt": {
+      "implementation": "0xa9a233f3612527b0ceedba212c628ea4c3f59ac5",
+      "beacon": "0xa5c1606345f7944572ea99ebdfbe6181540b6e59",
+      "factory": "0x9a1623814a2c124da048f30ee6d8818262504a1e",
+      "unwrapHelper": "0xcc30b71192da68d0967a904fa0b74092c7c04cb2",
+      "deployBlock": 61107350
+    },
+    "clankerTaxAdopt": {
+      "implementation": "0xd6751c812a144425e16152cd098606d27dd59250",
+      "beacon": "0x668e3cb94d6499979d4e253c589cceea8d34f36d",
+      "factory": "0xf099cb9bed3725560f017822fc1d227781fa39e2",
+      "denyList": "0x347bab5c8b2220462f491461d14330566abfa7cd",
+      "mindSwapLib": "0x66d789a734cc8f047cd54cec91736ed9252b7d97",
+      "deployBlock": 61107970
+    },
+    "programPoolV5b": {
+      "implementation": "0x212132c7de2ae610387b42e8728c535f920e70f6",
+      "factory": "0x886f275682a5c231c403336b31159272d8ad7c24",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "vaultRegistries": [
+        "0xc0d2deeb73f9502193124dbc64939402b8b02f72",
+        "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+        "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+        "0x102c9840cb6342ccc43b206a42d462783f66b943",
+        "0x9a1623814a2c124da048f30ee6d8818262504a1e",
+        "0xf099cb9bed3725560f017822fc1d227781fa39e2"
+      ],
+      "maxVrfFee": "2000000000000000",
+      "minClaimDelay": 120,
+      "maxClaimDelay": 604800,
+      "cadenceStep": 3600,
+      "timers": {
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "deployBlock": 61156457
+    },
+    "programPoolV4b": {
+      "implementation": "0x344ac6322b83ac0891f3483f3e83feae43f5564a",
+      "factory": "0x90cd347d975bb4b0262b635dcbcf8a7657c99433",
+      "v5Factory": "0xc0d2deeb73f9502193124dbc64939402b8b02f72",
+      "v5FactoryV2": "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+      "deployBlock": 58667992
+    },
+    "programPoolV5": {
+      "implementation": "0x049bccef620d841969c123ef61aa8f0b559995c0",
+      "factory": "0x06e5f05182d3311d5939ce458d8fce18d6489e9f",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "vaultRegistries": [
+        "0xc0d2deeb73f9502193124dbc64939402b8b02f72",
+        "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+        "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+        "0x102c9840cb6342ccc43b206a42d462783f66b943"
+      ],
+      "maxVrfFee": "2000000000000000",
+      "minClaimDelay": 120,
+      "maxClaimDelay": 604800,
+      "cadenceStep": 3600,
+      "timers": {
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "deployBlock": 59388150
+    },
+    "securitySafe": "0x898ba92237d5947de23129DbC6576470Aa5C6d21",
+    "clankerAdoptSlots": {
+      "v4Implementation": "0x1b239dbc9f0f5b75012cf7610642c1c9009834a7",
+      "v5Implementation": "0xff67f6dc7561d9b20f059c52853831b12bd6a85b",
+      "factoryV2": "0x8c14f1f6951b7bf005a5ae0c9cf2d3fd69e2c9a6",
+      "oldFactory": "0xf099cb9bed3725560f017822fc1d227781fa39e2",
+      "deployBlock": 61951412
+    },
+    "programPoolV5c": {
+      "implementation": "0x9a04bc06c030dda06a7281d67b2d3305a0189cc4",
+      "factory": "0xf18427caec6c1cb96676872d6ce162352ce782d1",
+      "wrapper": "0xb0407dbe851f8318bd31404a49e658143c982f23",
+      "vaultRegistries": [
+        "0xc0d2deeb73f9502193124dbc64939402b8b02f72",
+        "0x912dcc1aeb73ecf3d723372d52e4bfad6a245b55",
+        "0xf7e0e97d81fb2b81e927b502614f3a63046d1a8e",
+        "0x102c9840cb6342ccc43b206a42d462783f66b943",
+        "0x9a1623814a2c124da048f30ee6d8818262504a1e",
+        "0xf099cb9bed3725560f017822fc1d227781fa39e2",
+        "0x8c14f1f6951b7bf005a5ae0c9cf2d3fd69e2c9a6"
+      ],
+      "maxVrfFee": "2000000000000000",
+      "minClaimDelay": 120,
+      "maxClaimDelay": 604800,
+      "cadenceStep": 3600,
+      "timers": {
+        "claimWindow": 31536000,
+        "staleAfter": 7776000,
+        "reRequestDelay": 7200,
+        "openReRequestDelay": 86400,
+        "drawExpiry": 2592000
+      },
+      "deployBlock": 61952155
+    },
+    "buybackBurner": {
+      "address": "0x38782b43d8f71b12231da8da89cd73b511a9eaaa",
+      "revvy": "0x3441e8fcdd380c4e7f5c7f55ccd599b2a2afcccc",
+      "maxPerExecute": "300000000000000000",
+      "maxPerDay": "1000000000000000000",
+      "deployBlock": 62753829,
+      "previous": [
+        {
+          "address": "0xd287f5baf02b457d4e8a02aa6c2002887dffd3f0",
+          "revvy": "0x3441e8fcdd380c4e7f5c7f55ccd599b2a2afcccc",
+          "maxPerExecute": "300000000000000000",
+          "maxPerDay": "1000000000000000000",
+          "deployBlock": 62086980
+        }
+      ]
+    },
+    "venueTrust": {
+      "registry": "0x6502add2864e7312aaaf4e706fbb67efad6f2dde",
+      "deployBlock": 62753829
+    },
+    "snowballDropFactory": "0x7029fb2d5048b9114aa8fe83700f0289bc63b955",
+    "quantumLaunchers": ["0x97c01d26f80040653235dcb79f8c3841d5bf34f5"]
+  }
+}

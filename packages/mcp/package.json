@@ -1,0 +1,56 @@
+{
+  "name": "@tryrevvy/mcp",
+  "version": "0.1.0",
+  "description": "Revvy MCP: a local stdio MCP server that lets AI agents list pairs and programs, prepare a Clanker v5 launch through Revvy, show its cost and get it signed.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tryrevvy/sdk.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/tryrevvy/sdk/tree/main/packages/mcp#readme",
+  "bugs": {
+    "url": "https://github.com/tryrevvy/sdk/issues"
+  },
+  "keywords": [
+    "revvy",
+    "mcp",
+    "model-context-protocol",
+    "base",
+    "clanker",
+    "token-launch"
+  ],
+  "bin": {
+    "revvy-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "check:package": "tsx scripts/check-bundle.ts && publint --strict",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@revvy/shared": "workspace:*",
+    "@tryrevvy/sdk": "workspace:*",
+    "@types/node": "26.6.4",
+    "publint": "0.3.25",
+    "tsup": "9.0.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "viem": "2.57.4",
+    "vitest": "5.0.3",
+    "zod": "4.6.7"
+  }
+}
